@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect to the correct domain (if you want to force HTTPS, modify the URL below)
+    RewriteCond %{HTTP_HOST} ^www\.appxtech\.com$ [NC]
+    RewriteRule ^(.*)$ http://appxtech.com/$1 [L,R=301]
+
+    # If the requested URL is a file or directory that exists, serve it directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Rewrite all other requests to index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# PHP settings (if required)
+<IfModule mod_php5.c>
+    php_value memory_limit 256M
+    php_value max_execution_time 300
+</IfModule>
